@@ -6,8 +6,8 @@ struct RecipeImage: View {
 
     var body: some View {
         AsyncImage(url: URL(string: imageURL)) { phase in
-
             switch phase {
+
             case .empty:
                 ZStack {
                     Color.gray.opacity(0.12)
@@ -31,11 +31,11 @@ struct RecipeImage: View {
 
     private var placeholder: some View {
         ZStack {
-            Color.gray.opacity(0.12)
+            Color.orange.opacity(0.1)
 
             Image(systemName: "fork.knife")
                 .font(.title)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.orange)
         }
     }
 }
@@ -48,39 +48,70 @@ struct RecipeRowView: View {
     let difficulty: String
     let rating: Double
 
+    private var difficultyColor: Color {
+        switch difficulty.lowercased() {
+        case "easy":
+            return .green
+        case "medium":
+            return .orange
+        case "hard":
+            return .red
+        default:
+            return .gray
+        }
+    }
+
     var body: some View {
+
         HStack(spacing: 14) {
 
             RecipeImage(imageURL: image)
-                .frame(width: 85, height: 85)
+                .frame(width: 95, height: 95)
                 .clipShape(
-                    RoundedRectangle(cornerRadius: 12)
+                    RoundedRectangle(cornerRadius: 14)
                 )
 
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 8) {
 
                 Text(name)
                     .font(.headline)
+                    .foregroundStyle(.primary)
+                    .lineLimit(2)
 
-                Text(cuisine)
-                    .font(.subheadline)
+                Label(cuisine, systemImage: "globe")
+                    .font(.caption)
                     .foregroundStyle(.secondary)
 
-                HStack {
+                HStack(spacing: 8) {
+
                     Text(difficulty)
-                        .font(.caption)
-                        .foregroundStyle(.green)
+                        .font(.caption.bold())
+                        .foregroundStyle(difficultyColor)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(
+                            difficultyColor.opacity(0.12)
+                        )
+                        .clipShape(Capsule())
 
-                    Image(systemName: "star.fill")
-                        .foregroundStyle(.orange)
+                    HStack(spacing: 4) {
 
-                    Text(String(format: "%.1f", rating))
-                        .font(.caption)
+                        Image(systemName: "star.fill")
+                            .foregroundStyle(.orange)
+
+                        Text(String(format: "%.1f", rating))
+                            .foregroundStyle(.primary)
+                    }
+                    .font(.caption.bold())
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 5)
+                    .background(Color.orange.opacity(0.1))
+                    .clipShape(Capsule())
                 }
             }
 
-            Spacer()
+            Spacer(minLength: 0)
         }
-        .padding(.vertical, 5)
+        .padding(.vertical, 8)
     }
 }
