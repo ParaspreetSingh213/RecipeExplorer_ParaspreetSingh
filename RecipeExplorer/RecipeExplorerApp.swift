@@ -1,10 +1,14 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct RecipeExplorerApp: App {
+
     var body: some Scene {
+
         WindowGroup {
-            Text("Recipe Explorer")
+            ContentView()
         }
+        .modelContainer(for: FavoriteRecipe.self)
     }
 }
